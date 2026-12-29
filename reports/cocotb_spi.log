@@ -1,0 +1,91 @@
+make[1]: Entering directory '/tmp/verify/proj5/sim_build'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -Os -c -o verilator.o /tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated_dpi.o /usr/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated_vpi.o /usr/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__DepSet_h84412442__0.cpp Vtop___024root__DepSet_heccd7ead__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__DepSet_h84412442__0__Slow.cpp Vtop___024root__DepSet_heccd7ead__0__Slow.cpp Vtop__Syms.cpp > Vtop__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o Vtop__ALL.o Vtop__ALL.cpp
+echo "" > Vtop__ALL.verilator_deplist.tmp
+Archive ar -rcs Vtop__ALL.a Vtop__ALL.o
+g++     verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/libs -L/tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o conv1d_asic_top
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/tmp/verify/proj5/sim_build'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.020 2024-01-01
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /tmp/cocotb_venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798520217
+     0.00ns INFO     cocotb.regression                  Found test test_asic_spi.test_spi_registers
+     0.00ns INFO     cocotb.regression                  Found test test_asic_spi.test_spi_full_conv
+     0.00ns INFO     cocotb.regression                  running test_spi_registers (1/2)
+                                                          Debug: write CFG/WEIGHT via SPI, read back through the pipeline.
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write m_state_q = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write req_rd_q = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write req_wr_q = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write rd_data_q = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write bitcnt_q = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write frame_commit_q = 1
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write rx_shift_q = 33555776
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write sclk_rise = 0
+  2050.00ns INFO     cocotb.conv1d_asic_top               after-CFG-write rd_early_q = 0
+  2530.00ns INFO     cocotb.conv1d_asic_top               bit7: bitcnt=8 rx31=0 rx=0x00054082 req_rd=0 state=0 canq=1 rise=0 early=0
+  2590.00ns INFO     cocotb.conv1d_asic_top               bit8: bitcnt=9 rx31=0 rx=0x000a8104 req_rd=1 state=0 canq=0 rise=0 early=1
+  2650.00ns INFO     cocotb.conv1d_asic_top               bit9: bitcnt=10 rx31=0 rx=0x00150208 req_rd=0 state=0 canq=1 rise=0 early=1
+  2710.00ns INFO     cocotb.conv1d_asic_top               bit10: bitcnt=11 rx31=0 rx=0x002a0410 req_rd=0 state=0 canq=1 rise=0 early=1
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 m_state_q = 0
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 req_rd_q = 0
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 req_wr_q = 0
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 rd_data_q = 1344
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 bitcnt_q = 0
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 frame_commit_q = 1
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 rx_shift_q = 2181038080
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 sclk_rise = 0
+  3970.00ns INFO     cocotb.conv1d_asic_top               after-readframe-1 rd_early_q = 1
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 m_state_q = 0
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 req_rd_q = 0
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 req_wr_q = 0
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 rd_data_q = 1344
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 bitcnt_q = 0
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 frame_commit_q = 1
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 rx_shift_q = 2181038080
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 sclk_rise = 0
+  5890.00ns INFO     cocotb.conv1d_asic_top               after-readframe-2 rd_early_q = 1
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 m_state_q = 0
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 req_rd_q = 0
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 req_wr_q = 0
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 rd_data_q = 1344
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 bitcnt_q = 0
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 frame_commit_q = 1
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 rx_shift_q = 2181038080
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 sclk_rise = 0
+  7810.00ns INFO     cocotb.conv1d_asic_top               after-readframe-3 rd_early_q = 1
+  7810.00ns INFO     cocotb.conv1d_asic_top             miso frames: m1=0x000000 m2=0x000540 m3=0x000540
+ 13570.00ns INFO     cocotb.conv1d_asic_top             WEIGHT wptr readback = 0x000001 (expect 1)
+ 19330.00ns INFO     cocotb.conv1d_asic_top             STATUS[0] = 0x000001
+ 23170.00ns INFO     cocotb.conv1d_asic_top             STATUS[1] = 0x000002
+ 27010.00ns INFO     cocotb.conv1d_asic_top             STATUS[2] = 0x000002
+ 30850.00ns INFO     cocotb.conv1d_asic_top             STATUS[3] = 0x000002
+ 34690.00ns INFO     cocotb.conv1d_asic_top             STATUS[4] = 0x000002
+ 38530.00ns INFO     cocotb.conv1d_asic_top             STATUS[5] = 0x000002
+ 42370.00ns INFO     cocotb.conv1d_asic_top             CYCLE_CNT = 0x000169
+ 42410.00ns INFO     cocotb.regression                  test_spi_registers passed
+ 42410.00ns INFO     cocotb.regression                  running test_spi_full_conv (2/2)
+                                                          Program a conv via SPI, run it, read back results bit-exactly.
+219190.00ns INFO     cocotb.conv1d_asic_top             SPI: done, CYCLE_CNT=361
+1601630.00ns INFO     cocotb.conv1d_asic_top             SPI wrapper full-conv PASS (bit-exact vs golden)
+1601630.00ns INFO     cocotb.regression                  test_spi_full_conv passed
+1601630.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                         ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         ******************************************************************************************
+                                                         ** test_asic_spi.test_spi_registers   PASS       42410.00           0.54      78636.86  **
+                                                         ** test_asic_spi.test_spi_full_conv   PASS     1559220.00          20.45      76257.75  **
+                                                         ******************************************************************************************
+                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                1601630.00          22.49      71212.18  **
+                                                         ******************************************************************************************
+                                                         
+- :0: Verilog $finish
+INFO: Running command perl /usr/bin/verilator -cc --exe -Mdir /tmp/verify/proj5/sim_build -DCOCOTB_SIM=1 --top-module conv1d_asic_top --vpi --public-flat-rw --prefix Vtop -o conv1d_asic_top -LDFLAGS '-Wl,-rpath,/tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/libs -L/tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator' --timing /tmp/cocotb_venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp /tmp/verify/proj5/rtl/accel/mac_q15.sv /tmp/verify/proj5/rtl/accel/conv1d_accel.sv /tmp/verify/proj5/rtl/conv1d_asic_top.sv in directory /tmp/verify/proj5/sim_build
+INFO: Running command make -C /tmp/verify/proj5/sim_build -f Vtop.mk VM_TRACE=0 in directory /tmp/verify/proj5/sim_build
+INFO: Running command /tmp/verify/proj5/sim_build/conv1d_asic_top in directory /tmp/verify/proj5/sim_build
+INFO: Results file: /tmp/verify/proj5/sim_build/results_spi.xml

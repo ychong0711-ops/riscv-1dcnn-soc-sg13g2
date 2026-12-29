@@ -1,0 +1,22 @@
+# build / sim artifacts
+build/
+sim_build/
+fw/build/
+results*.xml
+__pycache__/
+*.pyc
+*.o
+*.a
+dump.vcd
+*.fst
+!docs/images/conv1d_accel_trace.fst
+
+# ASIC flow scratch (LibreLane run directories; curated artifacts live in
+# asic_sg13g2/results/)
+asic_sg13g2/runs/
+asic_sg13g2/*/runs/
+*.process_stats.json
+
+# editor
+.vscode/
+*.swp

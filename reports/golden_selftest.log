@@ -1,0 +1,7 @@
+== float32 vs Q1.15 quantization error ==
+  relative_mse_mean: 8.541955758676454e-09
+  relative_mse_max: 1.398535824071351e-08
+  mae_mean_q15: 7.640481212987535e-06
+  n_cases: 8
+  note: acceptance criterion: mean relative MSE < 1%; max is reported but may exceed 1% when an output tap cancels to near zero (denominator -> 0)
+  PASS: mean relative MSE < 1%

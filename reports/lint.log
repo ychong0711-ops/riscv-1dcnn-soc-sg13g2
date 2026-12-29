@@ -1,0 +1,16 @@
+verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-PINMISSING -Wno-PINCONNECTEMPTY -Wno-BLKSEQ -Wno-GENUNNAMED -Wno-SYNCASYNCNET rtl/accel/mac_q15.sv rtl/accel/conv1d_accel.sv rtl/bus/axi4lite_xbar.sv rtl/peripherals/axi4lite_bram.sv rtl/peripherals/uart.sv rtl/peripherals/timer.sv \
+    --top-module conv1d_accel
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.232 MB sources in 7 modules, into 0.065 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.002, cvt=0.006, bld=0.000); cpu 0.017 s on 1 threads; alloced 10.859 MB
+verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-PINMISSING -Wno-PINCONNECTEMPTY -Wno-BLKSEQ -Wno-GENUNNAMED -Wno-SYNCASYNCNET rtl/accel/mac_q15.sv rtl/accel/conv1d_accel.sv rtl/bus/axi4lite_xbar.sv rtl/peripherals/axi4lite_bram.sv rtl/peripherals/uart.sv rtl/peripherals/timer.sv rtl/soc_top.sv rtl/core/picorv32.v \
+    --top-module soc_top
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.442 MB sources in 16 modules, into 0.384 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.110 s (elab=0.019, cvt=0.067, bld=0.000); cpu 0.110 s on 1 threads; alloced 17.430 MB
+verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-PINMISSING -Wno-PINCONNECTEMPTY -Wno-BLKSEQ -Wno-GENUNNAMED -Wno-SYNCASYNCNET rtl/accel/mac_q15.sv rtl/accel/conv1d_accel.sv rtl/conv1d_asic_top.sv \
+    --top-module conv1d_asic_top
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.088 MB sources in 4 modules, into 0.077 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.002, cvt=0.007, bld=0.000); cpu 0.015 s on 1 threads; alloced 10.141 MB
+lint OK (all 3 top modules)

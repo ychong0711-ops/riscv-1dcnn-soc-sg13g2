@@ -1,0 +1,10 @@
+BRAM: loading firmware image 'firmware.hex'
+
+=== riscv-1dcnn-soc-sg13g2 :: Edge-AI 1D-CNN SoC ===
+N=128 K=5 C=4  Q1.15
+[SW] cycles   = 146380
+[HW] cycles   = 745
+[HW] speedup  = 196.48x
+[CHECK] HW==SW==golden : PASS
+### DONE ###
+[sim] total cycles: 232107

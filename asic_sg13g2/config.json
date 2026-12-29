@@ -1,0 +1,29 @@
+{
+  "//": "LibreLane 3.x configuration for the IHP SG13G2 130nm BiCMOS PDK (run inside the ghcr.io/librelane/librelane container, see README.md).",
+  "DESIGN_NAME": "conv1d_asic_top",
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "VERILOG_FILES": [
+    "dir::../rtl/conv1d_asic_top.sv",
+    "dir::../rtl/accel/conv1d_accel.sv",
+    "dir::../rtl/accel/mac_q15.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25.0,
+  "PNR_SDC_FILE": "dir::constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
+
+  "FP_SIZING": "absolute",
+  "//die": "The input/weight/output buffers are flip-flop arrays (~21.5k FFs, ~1.1 mm^2 of std-cell area in SG13G2); the core is sized for ~35-40% placement density.",
+  "DIE_AREA": "0 0 1900 1900",
+  "CORE_AREA": "20 20 1880 1880",
+  "PL_TARGET_DENSITY_PCT": 40,
+
+  "SYNTH_HIERARCHY_MODE": "flatten",
+  "SYNTH_STRATEGY": "AREA 0",
+  "PL_ROUTABILITY_DRIVEN": true,
+
+  "RUN_FILL_INSERTION": true,
+  "RUN_TAP_ENDCAP_INSERTION": true,
+  "RUN_KLAYOUT_XOR": true
+}

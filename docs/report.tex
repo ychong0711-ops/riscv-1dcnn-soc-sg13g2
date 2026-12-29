@@ -1,0 +1,136 @@
+% -----------------------------------------------------------------------------
+% report.tex -- Edge-AI RISC-V SoC & ASIC implementation technical report
+% Project : riscv-1dcnn-soc-sg13g2
+%
+% Build: pdflatex report.tex (2 runs for references)
+% Numbers marked \todo{...} are filled after the corresponding physical run
+% (FPGA implementation / ASIC flow) - all simulation numbers are final.
+% -----------------------------------------------------------------------------
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\title{A PicoRV32-Based Edge-AI SoC with a Q1.15 1D-CNN Accelerator:\\
+Bit-Accurate Verification, FPGA Prototyping and\\
+an IHP SG13G2 130\,nm Implementation Track}
+\author{Hanyang Cyber University -- Semiconductor Systems Engineering\\
+Portfolio project \texttt{riscv-1dcnn-soc-sg13g2}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a from-scratch SystemVerilog system-on-chip built around a
+PicoRV32 (RV32IMC) CPU core and a custom AXI4-Lite bus fabric connecting
+64\,KB of on-chip BRAM, a UART, a free-running timer, and a fixed-point
+one-dimensional convolution (1D-CNN) accelerator for time-series anomaly
+detection. The accelerator computes $C{=}4$ output channels of
+$y[n,c] = \mathrm{ReLU}(\mathrm{sat}_{16}(\sum_k w[c,k]\,x[n+k] \gg 15))$
+with four parallel MAC units in Q1.15 arithmetic. A Python golden model
+replicates the exact integer semantics; a cocotb/Verilator regression with
+120 randomized configurations (including saturation and backpressure
+corners) matches the hardware bit-exactly. Full-system co-simulation boots
+bare-metal C firmware and reports a hardware-measured
+$\mathbf{196.48\times}$ speedup of the accelerator over CPU-only execution
+(745 vs.\ 146{,}380 cycles for the reference $N{=}128$, $K{=}5$ workload).
+The accelerator is additionally wrapped behind a 4-wire SPI slave for
+pin-count-constrained ASIC packages and verified end-to-end over the serial
+protocol. An implementation track targets the open-source IHP SG13G2
+130\,nm BiCMOS PDK through the LibreLane (Yosys/OpenROAD/KLayout/Netgen)
+RTL-to-GDSII flow.
+\end{abstract}
+
+\section{Architecture}
+The SoC (Fig.~\ref{fig:block}) consists of the CPU master and four slaves
+behind a single-outstanding, in-order AXI4-Lite crossbar with full
+VALID/READY handshakes on all five channels (AW/W/B/AR/R), including
+W-before-AW ordering as permitted by the AXI4-Lite specification. The
+address map is BRAM at \texttt{0x0000\_0000} (64\,KB, byte-enabled writes,
+$readmemh$ firmware preload), UART at \texttt{0x1000\_0000} (16-deep TX/RX
+FIFOs, 8N1, programmable baud divider), a 32-bit free-running timer at
+\texttt{0x2000\_0000}, and the accelerator at \texttt{0x3000\_0000}.
+
+The accelerator MMIO follows the project specification: \texttt{CTRL}
+(start/irq\_en/soft\_reset), \texttt{STATUS} (busy, done W1C), \texttt{CFG}
+($N$, $K$), a hardware \texttt{CYCLE\_CNT} that measures start-accept to
+done, auto-incrementing \texttt{IN\_DATA}/\texttt{WEIGHT} write ports, and
+a flat-indexed output read port (\texttt{OUT\_ADDR} = $4n{+}c$).
+
+\section{Verification Methodology}
+A Python golden model implements two views: a NumPy float32 reference and a
+bit-accurate integer model that replicates the RTL semantics exactly
+(raw-product accumulation in a 40-bit accumulator, floor arithmetic shift
+by 15, Q1.15 saturation, ReLU). A floating-point vs.\ fixed-point study on
+headroom-scaled signals (input peak 0.9, per-channel L1-normalized kernels)
+yields a mean relative MSE of $8.5\times10^{-9}$, well inside the 1\%
+target.
+
+Five cocotb test suites (18 tests) run under Verilator 5: (i) the
+accelerator regression --- six tests including 120 randomized $N,K$ vectors
+with full-range operands exercising saturation and ReLU corners, driven
+through an AXI4-Lite master BFM with randomized backpressure and AW/W
+ordering (including W-before-AW) --- matches the golden model bit-exactly on
+every output; (ii) a UART suite covering bit-level TX decoding, 8N1 RX frame
+injection, the 16-entry RX FIFO with overflow drop, and W-before-AW;
+(iii) a timer suite checking counter clear/enable byte strobes and
+W-before-AW; (iv) a crossbar suite checking AW-address latching, W-before-AW
+holding, and SLVERR on unmapped writes; (v) an SPI test that programs and
+reads back a full convolution through the ASIC wrapper. Hardware cycle counts
+match theory exactly ($\mathit{out\_len}\times(K{+}1)+1$).
+
+\section{Full-System Benchmark}
+Bare-metal firmware (free-standing C, RV32IMC) boots from a BRAM image in
+Verilator co-simulation with no FPGA present. It runs the same Q1.15
+convolution on the CPU (mode A) and on the accelerator (mode B), reads the
+hardware \texttt{CYCLE\_CNT}, compares every output against both its own
+software result and the Python golden vector, and prints the report over
+UART (decoded by the testbench from the serial pin):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Path & Cycles \\
+\midrule
+Software-only (PicoRV32, mode A) & 146{,}380 \\
+Hardware accelerator (mode B) & \textbf{745} \\
+Speedup & $\mathbf{196.48\times}$ \\
+HW == SW == golden & PASS \\
+\bottomrule
+\end{tabular}
+\caption{Full-SoC benchmark ($N{=}128$, $K{=}5$, $C{=}4$, Q1.15).}
+\end{table}
+
+Because \texttt{CYCLE\_CNT} is measured in hardware between start-accept
+and done, the polling-based driver does not skew the metric.
+
+\section{FPGA Prototyping}
+The SoC maps to a Digilent Arty A7-35T at 100\,MHz with the FTDI USB-UART
+at 115200\,baud; constraints and build steps are provided in
+\texttt{fpga/}. \todo{Fill LUT/FF/BRAM/DSP48 utilization and $F_{max}$ from
+\texttt{report\_utilization}/\texttt{report\_timing\_summary}.}
+
+\section{IHP SG13G2 Implementation Track}
+The bare accelerator exposes a wide AXI port set; for a small ASIC package
+it is wrapped behind a mode-0 SPI slave (\texttt{conv1d\_asic\_top},
+32-bit frames, pipelined reads). The wrapper runs the identical
+\texttt{conv1d\_accel} core and was verified bit-exactly over SPI. The
+LibreLane flow (Yosys $\rightarrow$ OpenROAD $\rightarrow$ KLayout
+$\rightarrow$ Netgen) with the IHP-Open-PDK SG13G2 family implements the
+wrapper at 40\,MHz and 80\,MHz reference targets; SDC constraints, PPA
+collection script, and the sign-off checklist (STA slack, core area, cell
+density, power, KLayout DRC, Netgen LVS, GDSII snapshot) are included in
+\texttt{asic\_sg13g2/}. \todo{Fill PPA table from the flow runs.}
+
+\section{Conclusion}
+The project demonstrates an end-to-end custom-SoC flow --- golden modelling,
+protocol-exact RTL, automated regression, full-system simulation with
+real firmware, quantifiable hardware acceleration --- and packages the
+accelerator for both FPGA prototyping and an open-PDK ASIC implementation.
+
+\end{document}

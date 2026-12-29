@@ -1,0 +1,92 @@
+# -----------------------------------------------------------------------------
+# CI: Verilator + cocotb regression, RISC-V firmware build, full-SoC sim
+# Project : riscv-1dcnn-soc-sg13g2
+# -----------------------------------------------------------------------------
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rtl-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator python3-numpy
+          pip install cocotb==1.9.2
+
+      - name: Golden model selftest
+        run: python3 sw_model/golden_conv1d.py --selftest
+
+      - name: Generate test vectors
+        run: python3 sw_model/golden_conv1d.py --gen-vectors
+
+      - name: Lint all RTL
+        run: make lint
+
+      - name: cocotb regression (conv1d_accel, 120 random vectors)
+        run: |
+          mkdir -p reports
+          CONV_REGRESS_ITERS=120 python3 tools/run_cocotb.py \
+            --results results_conv1d.xml | tee reports/cocotb_conv1d.log
+
+      - name: cocotb regression (UART slave TX/RX/W-before-AW)
+        run: |
+          python3 tools/run_cocotb.py --top uart --module test_uart \
+            --results results_uart.xml | tee reports/cocotb_uart.log
+
+      - name: cocotb regression (Timer slave)
+        run: |
+          python3 tools/run_cocotb.py --top timer --module test_timer \
+            --results results_timer.xml | tee reports/cocotb_timer.log
+
+      - name: cocotb regression (AXI4-Lite crossbar)
+        run: |
+          python3 tools/run_cocotb.py --top axi4lite_xbar --module test_xbar \
+            --results results_xbar.xml | tee reports/cocotb_xbar.log
+
+      - name: cocotb regression (SPI ASIC wrapper)
+        run: |
+          python3 tools/run_cocotb.py --top conv1d_asic_top \
+            --module test_asic_spi --results results_spi.xml \
+            | tee reports/cocotb_spi.log
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl-test-reports
+          path: |
+            reports/
+            results_*.xml
+
+  fw-and-soc:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install RISC-V toolchain + Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-riscv64-unknown-elf verilator
+
+      - name: Build firmware
+        run: make fw
+
+      - name: Full-SoC Verilator co-simulation (boot + UART benchmark)
+        run: make sim-soc
+
+      - name: Check benchmark sentinel
+        run: grep -q "### DONE ###" reports/soc_uart.log && \
+             grep -q "PASS" reports/soc_uart.log
+
+      - name: Upload UART log
+        uses: actions/upload-artifact@v4
+        with:
+          name: soc-uart-log
+          path: reports/soc_uart.log
