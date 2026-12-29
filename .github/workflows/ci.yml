@@ -18,8 +18,8 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y verilator python3-numpy
-          pip install cocotb==1.9.2
+          sudo apt-get install -y verilator python3-numpy python3-dev
+          pip install --break-system-packages cocotb==1.9.2
 
       - name: Golden model selftest
         run: python3 sw_model/golden_conv1d.py --selftest
@@ -82,8 +82,9 @@ jobs:
         run: make sim-soc
 
       - name: Check benchmark sentinel
-        run: grep -q "### DONE ###" reports/soc_uart.log && \
-             grep -q "PASS" reports/soc_uart.log
+        run: |
+          grep -q "### DONE ###" reports/soc_uart.log
+          grep -q "PASS" reports/soc_uart.log
 
       - name: Upload UART log
         uses: actions/upload-artifact@v4
